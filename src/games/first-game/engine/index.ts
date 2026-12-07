@@ -32,3 +32,5 @@ export type {
     GameState,
     PlayerSetup,
 } from "./types";
+
+export { applyTimeoutChoices } from "./applyTimeoutChoices";

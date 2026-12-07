@@ -62,13 +62,11 @@ export type GameAction =
         playerId: PlayerId;
         cards: CardPair;
       }
-
     | {
         type: 'choose-marker';
         playerId: PlayerId;
         side: MarkerSide;
       }
-    
     | {
         type: 'advance-round';
       };

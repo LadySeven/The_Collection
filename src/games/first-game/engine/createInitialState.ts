@@ -5,6 +5,17 @@ const startingCards: CardValue[] = [1, 2, 3, 4, 5, 6, 7, 8];
 export function createInitialState(
     playerSetups: PlayerSetup[],
 ): GameState {
+    if (playerSetups.length < 2){
+        throw new Error('At least two players are required to start the game.');
+    }
+
+    const playerIds = playerSetups.map((player) => player.id);
+    const uniquePlayerIds = new Set(playerIds);     // keeps one copy of each ID
+
+    if (uniquePlayerIds.size !== playerSetups.length){
+        throw new Error('Each player must have a unique ID.');
+    }
+
     return {
         roundNumber: 1,
         phase: 'selecting-cards',
