@@ -14,7 +14,7 @@ function actionsMatch(
     if (legalAction.type === 'select-cards' && submittedAction.type === 'select-cards'){
         return (
             legalAction.playerId === submittedAction.playerId && legalAction.cards.left === submittedAction.cards.left && legalAction.cards.right === submittedAction.cards.right
-        ):
+        );
     }
 
     if (legalAction.type === 'choose-marker' && submittedAction.type === 'choose-marker'){

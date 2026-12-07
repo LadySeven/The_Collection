@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { applyTimeoutChoices, firstGameEngine } from "./engine";
-import type { GameAction, GameState, PlayerSetup } from "./engine";
+import { applyTimeoutChoices, firstGameEngine } from "./index";
+import type { GameAction, GameState, PlayerSetup } from "./index";
 
 const CHOICE_TIME_MS = 15_000;
 const CHOICE_TIME_SECONDS = 15;
@@ -38,7 +38,7 @@ export function useFirstGameSession(playerSetups: PlayerSetup[]){
 
             const deadline = performance.now() + CHOICE_TIME_MS;
             const updateCountdown = () => {
-                const millisecondsRemaining = Math.max(0, deadline - performance.now);
+                const millisecondsRemaining = Math.max(0, deadline - performance.now());
                 setSecondsRemaining(Math.ceil(millisecondsRemaining / 1_000));
             };
 

@@ -25,7 +25,7 @@ export function applyTimeoutChoices(
 
     for (const playerId of playersNeedingChoices){
         const legalActions = getLegalActions(nextState);
-        const randomAction = getRandomLegalAction(legalActions, playerId, ranodm);
+        const randomAction = getRandomLegalAction(legalActions, playerId, random);
 
         if (randomAction === null){
             throw new Error(`No legal timeout choice for player ${playerId}.`);

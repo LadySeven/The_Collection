@@ -26,7 +26,7 @@ export function createInitialState(
             score: 0,
             availableCards: [...startingCards],     // makes a separate card array for each player
             lockedCard: null,
-            discardedCards: null,
+            discardedCards: [],
             selectedCards: null,
             removedSide: null
         })),
