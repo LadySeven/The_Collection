@@ -12,7 +12,7 @@ import type {
 } from "./types";
 
 // this object gathers the initializer, legal-action finder, action handler, and winner checker behind one name
-export const firstGameEnginer: GameEngine<
+export const firstGameEngine: GameEngine<
     GameState,
     GameAction,
     GameResult,
@@ -27,6 +27,7 @@ export const firstGameEnginer: GameEngine<
 export { getRandomLegalAction } from "./getRandomLegalAction";
 
 export type {
+    CardValue,
     GameAction,
     GameResult,
     GameState,
