@@ -1,4 +1,6 @@
 
+import type { ScoreTarget } from "../../engine/scoreTarget";
+
 // deck of cards only numbers 1-8
 export type CardValue = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
 export type PlayerId = string;
@@ -16,6 +18,11 @@ export interface CardPair {
 export interface PlayerSetup {
     id: PlayerId;
     name: string;
+}
+
+export interface FirstGameSetup {
+    players: PlayerSetup[];
+    scoreTarget: ScoreTarget;
 }
 
 // this holds one player's score and cards; a player's in-game state includes the attributes in Player Setup
@@ -43,7 +50,7 @@ export interface RoundResult {
 
 // records the game overall winner
 export interface GameResult {
-    winnerId: PlayerId;
+    winnerIds: PlayerId;
 }
 
 export interface GameState {
@@ -52,6 +59,7 @@ export interface GameState {
     players: PlayerState[];
     roundResult: RoundResult | null;
     gameResult: GameResult | null;
+    scoreTarget: ScoreTarget;
 }
 
 // a union of things the engine can process: choosing cards, choosing a marker, or advancing after the round result.

@@ -1,18 +1,17 @@
 import type { GameResult, GameState } from './types';
-
-const WINNING_SCORE = 5;
+import { hasReachedScoreTarget } from '../../engine/scoreTarget';
 
 // Winner-checker func
 export function getGameResult(state: GameState): GameResult | null {
-    const winningPlayer = state.players.find(               // checks players one-by-one and returns the first player
-        (player) => player.score >= WINNING_SCORE           // whose score is at least five
+    const winningPlayer = state.players.find((player) =>
+        hasReachedScoreTarget(player.score, state.scoreTarget)
     );
 
-    if (winningPlayer === undefined){
+    if (!winningPlayer){
         return null;
     }
 
     return {
-        winnerId: winningPlayer.id
+        winnerIds: winningPlayer.id
     };
 }

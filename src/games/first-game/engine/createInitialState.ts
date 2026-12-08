@@ -1,12 +1,20 @@
-import type { CardValue, GameState, PlayerSetup } from './types';
+import type { CardValue, FirstGameSetup, GameState } from './types';
 
 const startingCards: CardValue[] = [1, 2, 3, 4, 5, 6, 7, 8];
+const MAX_PLAYERS = 8;
 
 export function createInitialState(
-    playerSetups: PlayerSetup[],
+    setup: FirstGameSetup
 ): GameState {
+    const playerSetups = setup.players;
+
+
     if (playerSetups.length < 2){
         throw new Error('At least two players are required to start the game.');
+    }
+
+    if (playerSetups.length > MAX_PLAYERS){
+        throw new Error(`A maximum of ${MAX_PLAYERS} players can join this game.`);
     }
 
     const playerIds = playerSetups.map((player) => player.id);
@@ -16,9 +24,14 @@ export function createInitialState(
         throw new Error('Each player must have a unique ID.');
     }
 
+    if (setup.scoreTarget !== 'endless' && (!Number.isInteger(setup.scoreTarget) || setup.scoreTarget < 1)){
+        throw new Error('The score target must be a positive whole number.');
+    }
+
     return {
         roundNumber: 1,
         phase: 'selecting-cards',
+        scoreTarget: setup.scoreTarget,
 
         // creates one PlayerState for each supplied player
         players: playerSetups.map((player) => ({

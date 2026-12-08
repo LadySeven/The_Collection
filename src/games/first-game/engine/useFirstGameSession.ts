@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { applyTimeoutChoices, firstGameEngine } from "./index";
-import type { GameAction, GameState, PlayerSetup } from "./index";
+import type { FirstGameSetup, GameAction, GameState } from "./index";
 
 const CHOICE_TIME_MS = 15_000;
 const CHOICE_TIME_SECONDS = 15;
@@ -9,8 +9,8 @@ function phaseHasTimer(phase: GameState['phase']): boolean {
     return phase === 'selecting-cards' || phase === 'selecting-marker';
 }
 
-export function useFirstGameSession(playerSetups: PlayerSetup[]){
-    const [gameState, setGameState] = useState<GameState>(() => firstGameEngine.createInitialState(playerSetups));
+export function useFirstGameSession(setup: FirstGameSetup){
+    const [gameState, setGameState] = useState<GameState>(() => firstGameEngine.createInitialState(setup));
     
     const gameStateRef = useRef(gameState);
     const[secondsRemaining, setSecondsRemaining] = useState(CHOICE_TIME_SECONDS);
