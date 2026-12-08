@@ -1,5 +1,6 @@
 
 import type { ScoreTarget } from "../../engine/scoreTarget";
+import type { PlayerController } from "../../engine/player";
 
 // deck of cards only numbers 1-8
 export type CardValue = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
@@ -18,6 +19,7 @@ export interface CardPair {
 export interface PlayerSetup {
     id: PlayerId;
     name: string;
+    controller: PlayerController;
 }
 
 export interface FirstGameSetup {
@@ -50,7 +52,7 @@ export interface RoundResult {
 
 // records the game overall winner
 export interface GameResult {
-    winnerIds: PlayerId;
+    winnerIds: PlayerId[];
 }
 
 export interface GameState {
@@ -60,6 +62,7 @@ export interface GameState {
     roundResult: RoundResult | null;
     gameResult: GameResult | null;
     scoreTarget: ScoreTarget;
+    endGameVotes: PlayerId[];
 }
 
 // a union of things the engine can process: choosing cards, choosing a marker, or advancing after the round result.
@@ -77,4 +80,8 @@ export type GameAction =
       }
     | {
         type: 'advance-round';
-      };
+      }
+    | {
+        type: 'vote-to-end';
+        playerId: PlayerId;
+    };

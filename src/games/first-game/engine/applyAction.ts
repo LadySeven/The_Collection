@@ -23,6 +23,12 @@ function actionsMatch(
         );
     }
 
+    if (legalAction.type === 'vote-to-end' && submittedAction.type === 'vote-to-end'){
+        return (
+            legalAction.playerId === submittedAction.playerId
+        );
+    }
+
     return legalAction.type === 'advance-round';
 }
 
@@ -66,6 +72,32 @@ export function applyAction (
         const everyoneChoose = players.every((player) => player.removedSide !== null);
         const stateWithChoices = { ...state, players };
         return everyoneChoose ? resolveRound(stateWithChoices) : stateWithChoices;
+    }
+
+    if (action.type === 'vote-to-end') {
+        const endGameVotes = [...state.endGameVotes, action.playerId];
+        const humanPlayerCount = state.players.filter(
+            (player) => player.controller === 'human',
+        ).length;
+        const requiredVotes = Math.ceil(humanPlayerCount / 2);
+
+        if (endGameVotes.length < requiredVotes) {
+            return { ...state, endGameVotes };
+        }
+
+        const highestScore = Math.max(
+            ...state.players.map((player) => player.score),
+        );
+        const winnerIds = state.players
+            .filter((player) => player.score === highestScore)
+            .map((player) => player.id);
+
+        return {
+            ...state,
+            endGameVotes,
+            phase: 'finished',
+            gameResult: { winnerIds },
+        };
     }
 
     return {

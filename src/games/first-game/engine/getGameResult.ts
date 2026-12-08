@@ -12,6 +12,6 @@ export function getGameResult(state: GameState): GameResult | null {
     }
 
     return {
-        winnerIds: winningPlayer.id
+        winnerIds: [winningPlayer.id]
     };
 }

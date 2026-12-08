@@ -42,5 +42,16 @@ export function getLegalActions(state: GameState): GameAction[] {
         actions.push({ type: 'advance-round' });
     }
 
+    if (state.scoreTarget === 'endless' && state.phase !== 'finished'){
+        for (const player of state.players){
+            if (player.controller === 'human' && !state.endGameVotes.includes(player.id)){
+                actions.push({
+                    type: 'vote-to-end',
+                    playerId: player.id
+                });
+            }
+        }
+    }
+
     return actions;
 }

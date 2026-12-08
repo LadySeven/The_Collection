@@ -32,6 +32,7 @@ export function createInitialState(
         roundNumber: 1,
         phase: 'selecting-cards',
         scoreTarget: setup.scoreTarget,
+        endGameVotes: [],
 
         // creates one PlayerState for each supplied player
         players: playerSetups.map((player) => ({
